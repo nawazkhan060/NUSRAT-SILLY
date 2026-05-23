@@ -1,0 +1,1530 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Happy Birthday Nusrat! 🎂</title>
+    <!-- Premium Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Base Premium Styling Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            /* Luxurious Pink & White Theme Palette */
+            --primary: #ec4899;        /* Vibrant Rose Pink */
+            --primary-light: #fbcfe8;  /* Soft Blush Pink */
+            --primary-glow: rgba(236, 72, 153, 0.25);
+            --accent: #f43f5e;         /* Warm Rose Red */
+            --gold: #db2777;           /* Rose Gold / Dark Pink */
+            --gold-glow: rgba(219, 39, 119, 0.2);
+            --bg-mesh-1: #ffffff;      /* Pure White */
+            --bg-mesh-2: #fff1f2;      /* Ultra Soft Pinkish White */
+            --bg-mesh-3: #ffe4e6;      /* Creamy Rose White */
+            --text-main: #4c0519;      /* Elegant Deep Wine / Burgundy for premium contrast */
+            --text-muted: #881337;     /* Soft Burgundy-Brown for secondary text */
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-mesh-2);
+            color: var(--text-main);
+            user-select: none;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Ambient animated background mesh (Pink and White luxury blend) */
+        .ambient-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            background: radial-gradient(circle at 15% 25%, #ffffff 0%, transparent 45%),
+                        radial-gradient(circle at 85% 75%, #ffe4e6 0%, transparent 55%),
+                        radial-gradient(circle at 50% 50%, #fff1f2 0%, transparent 50%),
+                        linear-gradient(135deg, #ffffff 0%, #ffe4e6 100%);
+            background-size: 200% 200%;
+            animation: gradientMove 12s ease infinite;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* General Stage Viewports */
+        .stage {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+            padding: 20px;
+            text-align: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), 
+                        visibility 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+                        transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            transform: scale(0.95);
+        }
+
+        .stage.active {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1);
+        }
+
+        /* White Glassmorphic Premium Container */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.72);
+            border: 1px solid rgba(244, 63, 94, 0.15);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 28px;
+            box-shadow: 0 15px 45px rgba(136, 19, 55, 0.08),
+                        inset 0 0 25px rgba(255, 255, 255, 0.6);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* --- STAGE 1: CATCH THE CAT --- */
+        #catchStage {
+            background: radial-gradient(circle at center, #ffffff 0%, #fff1f2 100%);
+        }
+
+        .header-container {
+            position: absolute;
+            top: 18vh;
+            width: 90%;
+            max-width: 600px;
+            z-index: 20;
+        }
+
+        .catch-text {
+            font-size: clamp(1.8rem, 5vw, 2.6rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #db2777 0%, #ec4899 50%, #f43f5e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 12px;
+            animation: bounceText 2s ease-in-out infinite;
+        }
+
+        .catch-subtitle {
+            font-size: clamp(0.9rem, 3vw, 1.1rem);
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        @keyframes bounceText {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        /* Game Status Pill Headers */
+        .game-status-bar {
+            position: fixed;
+            top: 25px;
+            display: flex;
+            gap: 15px;
+            z-index: 50;
+            width: 90%;
+            max-width: 500px;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .game-pill {
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 6px 20px rgba(136, 19, 55, 0.06);
+            color: var(--gold);
+        }
+
+        .energy-bar-container {
+            flex-grow: 1;
+            height: 12px;
+            background: rgba(236, 72, 153, 0.08);
+            border: 1px solid rgba(236, 72, 153, 0.2);
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            max-width: 200px;
+        }
+
+        .energy-bar-fill {
+            height: 100%;
+            width: 100%;
+            background: linear-gradient(90deg, #ec4899, #f43f5e);
+            box-shadow: 0 0 10px rgba(236, 72, 153, 0.5);
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .cat-box {
+            position: absolute;
+            width: 140px;
+            height: 140px;
+            cursor: pointer;
+            z-index: 30;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: left 0.4s cubic-bezier(0.19, 1, 0.22, 1), 
+                        top 0.4s cubic-bezier(0.19, 1, 0.22, 1),
+                        transform 0.2s ease;
+        }
+
+        #runningCat {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 8px 15px rgba(136,19,55,0.15));
+            pointer-events: none;
+            animation: wiggle 0.4s ease-in-out infinite alternate;
+        }
+
+        /* Playful Speech bubble above the cat */
+        .cat-bubble {
+            position: absolute;
+            top: -45px;
+            background: #fff;
+            color: var(--text-main);
+            border: 1px solid rgba(236, 72, 153, 0.3);
+            padding: 6px 14px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            white-space: nowrap;
+            box-shadow: 0 8px 25px rgba(136,19,55,0.1);
+            animation: floatBubble 1.5s ease-in-out infinite alternate;
+            pointer-events: none;
+        }
+
+        .cat-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 6px 6px 0;
+            border-style: solid;
+            border-color: white transparent;
+            display: block;
+            width: 0;
+        }
+
+        @keyframes floatBubble {
+            from { transform: translateY(0); }
+            to { transform: translateY(-4px); }
+        }
+
+        @keyframes wiggle {
+            0% { transform: rotate(-6deg); }
+            100% { transform: rotate(6deg); }
+        }
+
+        /* --- STAGE 2: CAUGHT STAGE --- */
+        #caughtStage {
+            background: radial-gradient(circle at center, #ffffff 0%, #ffe4e6 100%);
+        }
+
+        .caught-text {
+            font-size: clamp(2rem, 6vw, 3.2rem);
+            font-weight: 900;
+            color: var(--accent);
+            text-shadow: 0 0 15px rgba(244, 63, 94, 0.2);
+            margin-bottom: 25px;
+            animation: shake 0.6s infinite;
+        }
+
+        #cryingCat {
+            width: 180px;
+            height: 180px;
+            object-fit: contain;
+            border-radius: 24px;
+            box-shadow: 0 12px 30px rgba(136,19,55,0.12);
+            margin-bottom: 25px;
+            border: 3px solid white;
+        }
+
+        .caught-sub {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            letter-spacing: 0.05em;
+            animation: pulseFade 1.5s ease infinite alternate;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px) rotate(-1deg); }
+            75% { transform: translateX(6px) rotate(1deg); }
+        }
+
+        @keyframes pulseFade {
+            from { opacity: 0.6; }
+            to { opacity: 1; }
+        }
+
+        /* --- STAGE 3: COUNTDOWN STAGE --- */
+        #countdownStage {
+            background: radial-gradient(circle at center, #ffffff 0%, #fff1f2 100%);
+        }
+
+        #countdownNumber {
+            font-size: clamp(8rem, 25vw, 15rem);
+            font-weight: 950;
+            background: linear-gradient(135deg, #ec4899 0%, #db2777 50%, #f43f5e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 8px 25px rgba(236, 72, 153, 0.3));
+            animation: pulseScale 1s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+        }
+
+        @keyframes pulseScale {
+            0% { transform: scale(0.6); opacity: 0; }
+            50% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* --- STAGE 4: MAIN BIRTHDAY STAGE --- */
+        #birthdayStage {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            padding: 30px 0;
+            display: none;
+            opacity: 0;
+            z-index: 40;
+            transition: opacity 1.5s ease-in;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        #birthdayStage.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .birthday-container {
+            width: 100%;
+            max-width: 960px; /* Increased to support clean side-by-side split layout on desktop */
+            margin: 0 auto;
+            padding: 0 16px 50px 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Split layout container for desktop - makes image fixed and note scrollable side-by-side! */
+        .celebration-layout {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+        }
+
+        /* Default columns styles outside split-screen media query */
+        .left-column {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .right-column {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Responsive Music Widget */
+        .music-widget {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 90;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 6px 12px;
+            border-radius: 30px;
+            box-shadow: 0 4px 15px rgba(136,19,55,0.06);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @media (max-width: 880px) {
+            .music-widget {
+                top: auto;
+                bottom: 20px;
+                right: 20px;
+                box-shadow: 0 8px 25px rgba(136, 19, 55, 0.15);
+            }
+        }
+
+        /* --- STICKY FLOATING GLASS BAR (Avatar is always visible on scroll for mobile) --- */
+        .sticky-avatar-header {
+            position: fixed;
+            top: 15px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-100px);
+            width: 90%;
+            max-width: 440px;
+            height: 60px;
+            padding: 8px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.85);
+            border: 1px solid rgba(236, 72, 153, 0.25);
+            box-shadow: 0 10px 30px rgba(136, 19, 55, 0.1),
+                        inset 0 0 15px rgba(255, 255, 255, 0.8);
+            border-radius: 40px;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .sticky-avatar-header.visible {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .sticky-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .sticky-photo-box {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 2px solid var(--primary);
+            box-shadow: 0 2px 8px rgba(236, 72, 153, 0.2);
+            background: white;
+        }
+
+        .sticky-photo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .sticky-name {
+            font-size: 0.95rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        /* --- SOUNDTRACK CONTROLLER PANEL (Always accessible on birthday stage) --- */
+        .music-pill-btn {
+            background: linear-gradient(135deg, var(--primary) 0%, #db2777 100%);
+            border: none;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 12px var(--primary-glow);
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .music-pill-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .music-pill-btn svg {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+        }
+
+        /* Rotating sound state indication icon */
+        .spin-anim {
+            animation: spinCD 3s linear infinite;
+        }
+
+        .pulse-anim {
+            animation: pulseCD 1s ease infinite alternate;
+        }
+
+        @keyframes spinCD {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes pulseCD {
+            from { transform: scale(0.9); }
+            to { transform: scale(1.1); }
+        }
+
+        /* PREMIUM PHOTO FRAME: SQUARE SQUIRCLE BOX */
+        .photo-frame-wrapper {
+            position: relative;
+            margin: 10px 0 10px 0;
+            animation: floatCard 4s ease-in-out infinite;
+        }
+
+        .photo-frame {
+            width: min(260px, 66vw);
+            height: min(260px, 66vw);
+            aspect-ratio: 1 / 1;
+            border-radius: 32px;
+            padding: 8px;
+            background: linear-gradient(135deg, rgba(236, 72, 153, 0.35) 0%, rgba(255, 255, 255, 0.8) 50%, rgba(244, 63, 94, 0.3) 100%);
+            box-shadow: 0 20px 45px rgba(136, 19, 55, 0.08),
+                        0 0 25px rgba(236, 72, 153, 0.15),
+                        inset 0 0 15px rgba(255, 255, 255, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 2px solid rgba(255, 255, 255, 0.8);
+        }
+
+        /* Elegant Rose Gold/Pink inner border */
+        .photo-frame::before {
+            content: '';
+            position: absolute;
+            top: 6px;
+            left: 6px;
+            right: 6px;
+            bottom: 6px;
+            border: 2px solid rgba(236, 72, 153, 0.5);
+            border-radius: 26px;
+            z-index: 5;
+            pointer-events: none;
+            box-shadow: 0 0 10px rgba(236, 72, 153, 0.1);
+        }
+
+        .photo-content {
+            width: 100%;
+            height: 100%;
+            border-radius: 22px;
+            overflow: hidden;
+            position: relative;
+            background: #ffe4e6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .photo-content img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+            z-index: 2;
+        }
+
+        /* Zoom and Shimmer sweep */
+        .photo-frame:hover {
+            transform: scale(1.03) translateY(-2px);
+            box-shadow: 0 30px 60px rgba(136, 19, 55, 0.12),
+                        0 0 35px rgba(236, 72, 153, 0.3);
+            border-color: rgba(236, 72, 153, 0.5);
+        }
+
+        .photo-frame:hover img {
+            transform: scale(1.07);
+        }
+
+        /* Shimmer Overlay */
+        .shimmer {
+            position: absolute;
+            top: 0;
+            left: -150%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.4),
+                transparent
+            );
+            transform: skewX(-20deg);
+            z-index: 4;
+        }
+
+        .photo-frame:hover .shimmer {
+            left: 150%;
+            transition: all 0.9s ease-out;
+        }
+
+        /* Default Portrait Fallback */
+        .premium-fallback {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at center, #fff1f2 0%, #ffe4e6 100%);
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+
+        .premium-fallback svg {
+            width: 45%;
+            height: 45%;
+            fill: none;
+            stroke: var(--primary);
+            stroke-width: 1.5;
+            filter: drop-shadow(0 0 6px var(--primary-glow));
+            margin-bottom: 8px;
+        }
+
+        .premium-fallback span {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        @keyframes floatCard {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Celebratory Header Text */
+        .wish-heading {
+            font-size: clamp(2.2rem, 7vw, 3.6rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+            text-align: center;
+            margin-top: 15px;
+            margin-bottom: 5px;
+            background: linear-gradient(to right, #be123c 0%, #ec4899 50%, #f43f5e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 3px 6px rgba(136,19,55,0.06));
+        }
+
+        .party-emojis {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            animation: pulseHeart 1.5s ease infinite alternate;
+        }
+
+        .lawyer-tag {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.35rem;
+            color: var(--primary);
+            font-weight: 600;
+            text-shadow: 0 0 8px rgba(236, 72, 153, 0.1);
+            margin-bottom: 20px;
+        }
+
+        /* --- THE NOTE BOX CARD (MADE MUCH BIGGER & WIDER) --- */
+        .message-card {
+            width: 100%;
+            max-width: 760px; /* Increased note card width dramatically */
+            padding: clamp(30px, 7vw, 55px); /* Increased padding for grand feel */
+            margin-bottom: 35px;
+            text-align: center;
+            border: 1px solid rgba(244, 63, 94, 0.2);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(136, 19, 55, 0.07),
+                        inset 0 0 30px rgba(255, 255, 255, 0.7);
+        }
+
+        /* Luxurious rose corners for the card */
+        .message-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 35px;
+            height: 35px;
+            border-top: 3px solid var(--primary);
+            border-left: 3px solid var(--primary);
+            border-top-left-radius: 24px;
+        }
+
+        .message-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 35px;
+            height: 35px;
+            border-bottom: 3px solid var(--primary);
+            border-right: 3px solid var(--primary);
+            border-bottom-right-radius: 24px;
+        }
+
+        .message-card p {
+            /* Bigger font size for reading comfort */
+            font-size: clamp(1.15rem, 4vw, 1.4rem); 
+            color: var(--text-main);
+            line-height: 1.8; /* More spacious line-height */
+            margin-bottom: 28px;
+            font-weight: 400;
+        }
+
+        .message-card strong {
+            font-weight: 750;
+            color: #881337;
+        }
+
+        /* Highlights & Badges */
+        .nickname {
+            font-family: 'Caveat', cursive;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: clamp(1.8rem, 6vw, 2.4rem);
+            padding: 0 6px;
+            display: inline-block;
+            transform: rotate(-1deg);
+            text-shadow: 0 0 10px rgba(236,72,153,0.1);
+        }
+
+        .exams-badge {
+            background: rgba(236, 72, 153, 0.08);
+            border: 1px solid rgba(236, 72, 153, 0.25);
+            color: var(--primary);
+            padding: 6px 18px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 1.05rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 15px rgba(236,72,153,0.06);
+            margin: 8px 0;
+        }
+
+        .signature {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: clamp(1.3rem, 4.5vw, 1.6rem);
+            color: var(--gold);
+            margin-top: 40px;
+            font-weight: 600;
+            border-top: 1.5px solid rgba(236, 72, 153, 0.15);
+            padding-top: 25px;
+            display: inline-block;
+        }
+
+        /* Interactive Confetti Button */
+        .celebrate-btn {
+            background: linear-gradient(135deg, var(--primary) 0%, #db2777 100%);
+            border: none;
+            color: white;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 750;
+            font-size: 1rem;
+            padding: 15px 32px;
+            border-radius: 35px;
+            cursor: pointer;
+            box-shadow: 0 8px 25px var(--primary-glow),
+                        0 0 0 4px rgba(236, 72, 153, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            margin-top: 10px;
+        }
+
+        .celebrate-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 30px rgba(236, 72, 153, 0.35),
+                        0 0 0 6px rgba(236, 72, 153, 0.15);
+        }
+
+        .celebrate-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* Confetti Fullscreen Canvas */
+        #confettiCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 200; /* Raised so flowers fall in front of the card! */
+        }
+
+        @keyframes pulseHeart {
+            from { transform: scale(1); }
+            to { transform: scale(1.1); }
+        }
+
+        /* Large Screen Responsive layout - SIDE-BY-SIDE SPLIT SCREEN! */
+        @media (min-width: 880px) {
+            .celebration-layout {
+                flex-direction: row;
+                align-items: flex-start;
+                justify-content: space-between;
+                gap: 50px;
+                width: 100%;
+                margin-top: 30px;
+            }
+
+            /* Sticky left column containing photo frame and titles */
+            .left-column {
+                position: sticky;
+                top: 50px;
+                flex: 0 0 320px;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            /* Scrollable right column containing the grand note */
+            .right-column {
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        /* Screen Size Optimization */
+        @media (max-width: 480px) {
+            .stage {
+                padding: 15px;
+            }
+            .message-card {
+                padding: 35px 20px;
+            }
+            .game-status-bar {
+                top: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Ambient animated particle background -->
+    <div class="ambient-bg"></div>
+
+    <!-- Confetti canvas overlay -->
+    <canvas id="confettiCanvas"></canvas>
+
+    <!-- HTML5 Audio Elements -->
+    <audio id="catMusic" src="1.mp3" loop preload="auto"></audio>
+    <audio id="birthdaySong" src="2.mp3" loop preload="auto"></audio>
+
+    <!-- STICKY HEADER REMOVED FOR CLEAN FULL VIEW -->
+
+    <!-- Stage 1: Catch the Cat Mini Game -->
+    <div id="catchStage" class="stage active">
+        <div class="game-status-bar">
+            <div class="game-pill glass-card">
+                🎨 <span>Attempts:</span> <span id="attemptCount" style="font-weight:800; margin-left: 3px;">0</span>
+            </div>
+            <div class="game-pill glass-card" style="flex-grow: 1; max-width: 250px; display: flex; gap: 10px;">
+                <span id="speedLabel" style="font-size: 0.8rem; min-width: 65px; color: var(--text-muted);">Speed ⚡</span>
+                <div class="energy-bar-container">
+                    <div id="energyFill" class="energy-bar-fill"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="header-container">
+            <h2 class="catch-text">🐱 Catch the cat if you can! 🐱</h2>
+            <p class="catch-subtitle">Touch or hover over the silly runner to unlock her special surprise!</p>
+        </div>
+
+        <!-- The Cat Target -->
+        <div id="catWrapper" class="cat-box">
+            <span id="catBubble" class="cat-bubble">Meow! Catch me! ⚡</span>
+            <img id="runningCat"
+                src="her (1).gif"
+                alt="Running Cat">
+        </div>
+    </div>
+
+    <!-- Stage 2: Caught Stage -->
+    <div id="caughtStage" class="stage">
+        <h2 class="caught-text">Yay! You caught it! 🎉</h2>
+        <img id="cryingCat"
+            src="catt.gif"
+            alt="Caught Crying Cat">
+        <p class="caught-sub">Hold on... something magical is loading... ✨</p>
+    </div>
+
+    <!-- Stage 3: Countdown Stage -->
+    <div id="countdownStage" class="stage">
+        <div id="countdownNumber">3</div>
+    </div>
+
+    <!-- Stage 4: Premium Birthday Message Card -->
+    <div id="birthdayStage">
+        
+        <!-- Floating Music Widget (Fixed bottom-right on mobile, top-right on desktop!) -->
+        <div class="music-widget glass-card">
+            <span style="font-size: 0.8rem; font-weight: 700; color: var(--gold);">Music 🎵</span>
+            <button class="music-pill-btn pulse-anim" id="desktopMusicBtn" onclick="toggleMusic()" title="Play/Pause Birthday Song" style="width: 32px; height: 32px;">
+                <svg id="desktopHeartIcon" viewBox="0 0 24 24" style="width: 14px; height: 14px;">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+            </button>
+        </div>
+
+        <div class="birthday-container">
+            
+            <div class="celebration-layout">
+                
+                <!-- LEFT COLUMN: Sticky on desktop -->
+                <div class="left-column">
+                    <!-- SQUARE PHOTO FRAME CONTAINER -->
+                    <div class="photo-frame-wrapper">
+                        <div class="photo-frame">
+                            <div class="shimmer"></div>
+                            <div class="photo-content">
+                                <!-- Default illustration / vector display (stays in place behind image) -->
+                                <div class="premium-fallback">
+                                    <svg viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707-.707M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 14l2 2 4-4" />
+                                    </svg>
+                                    <span>Nusrat ⚖️💖</span>
+                                </div>
+                                <!-- Nusrat's actual photo source -->
+                                <img src="cat.jpg" 
+                                     alt="Nusrat" 
+                                     id="nusratPhoto" 
+                                     onerror="this.style.display='none'">
+                            </div>
+                        </div>
+                    </div>
+
+                    <h1 class="wish-heading">Happy Birthday!</h1>
+                    <div class="party-emojis">🎂💖🎁✨🎈</div>
+                    <p class="lawyer-tag">Future Advocate Nusrat ⚖️✨</p>
+                </div>
+
+                <!-- RIGHT COLUMN: Scrolling note content -->
+                <div class="right-column">
+                    <!-- GRAND MESSAGE CARD NOTE -->
+                    <div class="message-card glass-card">
+                        <p>To my <span class="nickname">smoll silly</span> bestiessss friend,</p>
+                        
+                        <p style="font-size: 2.1rem; color: var(--gold); margin-bottom: 25px; font-weight: 800;">
+                            <strong>Nusrat!</strong> 🎉
+                        </p>
+                        
+                        <p>Happy Birthday to the most amazing, hardworking, and wonderful person I know! Today is your special day, and I wanted to make sure you know how incredibly special you are to me as a best friend. 🌸✨</p>
+                        
+                        <p>I know your law exams are going on right now, and you've been putting in so much effort, late nights, and dedication. Remember that all your hard work is going to pay off soon, and very soon you'll be standing in court as an incredible, powerful advocate! ⚖️🏛️ You have the intelligence, the passion, and the strength to achieve every single dream you hold.</p>
+                        
+                        <p>So here is your ultimate exam booster and a huge shield of positive energy: <br>
+                            <span class="exams-badge">📚 ALL THE BEST, NUSRAT! YOU CAN DO IT! 💪</span>
+                        </p>
+                        
+                        <p>Through every single ups and downs, silliness, and serious study session, you have always had my back. And today, I promise you that I will always have yours, standing right beside you through all the milestones, trials, and triumphs life brings! 🤗💖</p>
+                        
+                        <p>May this year bring you endless happiness, high grades, brilliant achievements, and all the laughter your heart can hold. Keep smiling, keep shining, and keep being the amazing human being you are!</p>
+                        
+                        <span class="signature">From: Nawaz Khan 💙</span>
+                    </div>
+
+                    <button class="celebrate-btn" onclick="throwMoreConfetti()">
+                        <span>Throw Confetti! 🎈</span>
+                    </button>
+
+                    <!-- CUTE MINI CAT FEEDING GAME CARD -->
+                    <div class="feed-game-card glass-card" style="margin-top: 30px; width: 100%; max-width: 760px; padding: 25px; text-align: center; border: 1px solid rgba(236, 72, 153, 0.2); position: relative; overflow: hidden; box-shadow: 0 15px 35px rgba(136, 19, 55, 0.05);">
+                        <h3 style="font-size: 1.45rem; color: var(--primary); margin-bottom: 8px; font-weight: 750;">Feed Nusrat Cat! 🐱🐟</h3>
+                        <p style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 20px;">Feed the smoll kitty 5 delicious fish to make her dance!</p>
+                        
+                        <div class="game-display" style="position: relative; height: 120px; display: flex; justify-content: center; align-items: center; margin-bottom: 20px; background: rgba(255,241,242,0.5); border-radius: 16px; border: 1px dashed rgba(236,72,153,0.15);">
+                            <!-- Cat Face Emoji that wiggles -->
+                            <div id="gameCat" style="font-size: 4.5rem; transition: transform 0.2s ease; display: inline-block; cursor: pointer;">🐱</div>
+                            <!-- Flying fish container -->
+                            <div id="flyingFishContainer" style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; pointer-events: none; overflow: hidden;"></div>
+                        </div>
+
+                        <div style="display: flex; justify-content: space-between; align-items: center; max-width: 320px; margin: 0 auto 15px auto;">
+                            <span style="font-size: 1rem; font-weight: 700; color: var(--text-main);">Fish Fed:</span>
+                            <span id="feedScore" style="background: var(--primary); color: white; padding: 4px 14px; border-radius: 20px; font-weight: 800; font-size: 1.1rem; box-shadow: 0 4px 10px rgba(236,72,153,0.2);">0 / 5 🍣</span>
+                        </div>
+
+                        <button class="celebrate-btn" onclick="feedCatFish()" style="margin: 0 auto; background: linear-gradient(135deg, #10b981 0%, #059669 100%); box-shadow: 0 8px 20px rgba(16, 185, 129, 0.25);">
+                            <span>Toss a Fish! 🐟</span>
+                        </button>
+                    </div>
+
+                    <!-- POPUP MODAL FOR DANCING CAT CELEBRATION -->
+                    <div id="dancingCatModal" class="glass-card" style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.9); width: 90%; max-width: 420px; padding: 30px; text-align: center; z-index: 210; box-shadow: 0 25px 60px rgba(136, 19, 55, 0.25); border: 2px solid var(--primary); opacity: 0; visibility: hidden; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);">
+                        <div style="font-size: 2.2rem; margin-bottom: 10px;">✨ 💃 ✨</div>
+                        <h3 style="font-size: 1.6rem; color: var(--primary); margin-bottom: 12px; font-weight: 800;">Nusrat Cat is Dancing!</h3>
+                        <p style="font-size: 0.95rem; color: var(--text-main); margin-bottom: 20px; line-height: 1.5;">You fed her enough fish! Now she is full, super happy, and dancing with joy! 💖🌸</p>
+                        
+                        <!-- Dancing Cat Image Frame -->
+                        <div style="width: 220px; height: 220px; border-radius: 24px; border: 3px solid rgba(236,72,153,0.3); overflow: hidden; margin: 0 auto 20px auto; background: white; box-shadow: 0 10px 25px rgba(236,72,153,0.15); display: flex; justify-content: center; align-items: center;">
+                            <img src="her (1).gif" alt="Dancing Cat" style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+
+                        <button class="celebrate-btn" onclick="closeDancingCatModal()" style="margin: 0 auto; padding: 12px 30px; font-size: 0.95rem;">
+                            <span>Keep Feeding! 🐟</span>
+                        </button>
+                    </div>
+                    <!-- Modal Background Dimmer -->
+                    <div id="modalDimmer" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(136,19,55,0.12); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); z-index: 205; opacity: 0; visibility: hidden; transition: all 0.3s ease;"></div>
+                </div>
+
+            </div>
+            
+        </div>
+    </div>
+
+    <script>
+        // --- SOUND EFFECTS (Web Audio Synthesis Fallback) ---
+        let audioCtx = null;
+
+        function initAudioContext() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playSynthEffect(type) {
+            try {
+                initAudioContext();
+                if (!audioCtx) return;
+                
+                const now = audioCtx.currentTime;
+                
+                if (type === 'whoosh') {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(180, now);
+                    osc.frequency.exponentialRampToValueAtTime(750, now + 0.12);
+                    gain.gain.setValueAtTime(0.08, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.12);
+                } else if (type === 'bite') {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(600, now);
+                    osc.frequency.exponentialRampToValueAtTime(100, now + 0.1);
+                    gain.gain.setValueAtTime(0.08, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.1);
+                } else if (type === 'pop') {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(550, now);
+                    osc.frequency.exponentialRampToValueAtTime(150, now + 0.08);
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.08);
+                } else if (type === 'chime') {
+                    const notes = [523.25, 659.25, 783.99, 1046.50, 1318.51, 1567.98];
+                    notes.forEach((freq, i) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        const noteTime = now + (i * 0.06);
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(freq, noteTime);
+                        gain.gain.setValueAtTime(0.05, noteTime);
+                        gain.gain.exponentialRampToValueAtTime(0.001, noteTime + 0.4);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(noteTime);
+                        osc.stop(noteTime + 0.4);
+                    });
+                }
+            } catch (e) {
+                console.log("Synthesizer error", e);
+            }
+        }
+
+        // --- FULL TRACK AUDIO INTEGRATION ---
+        const catMusic = document.getElementById('catMusic');
+        const birthdaySong = document.getElementById('birthdaySong');
+
+        // Set volumes to 15% dynamically (delightfully soft)
+        if (catMusic) catMusic.volume = 0.15;
+        if (birthdaySong) birthdaySong.volume = 0.15;
+
+        function startCatAudio() {
+            // Trigger audio load/play on user interaction to pass browser autoplay policies
+            if (catMusic && catMusic.paused) {
+                catMusic.play().catch(e => console.log("Cat audio autoplay blocked", e));
+            }
+        }
+
+        function stopCatAudio() {
+            if (catMusic) {
+                catMusic.pause();
+            }
+        }
+
+        function startBirthdaySong() {
+            if (birthdaySong && birthdaySong.paused) {
+                birthdaySong.play()
+                    .then(() => updateMusicButtonState(true))
+                    .catch(e => {
+                        console.log("Birthday song autoplay blocked, waiting for click", e);
+                        updateMusicButtonState(false);
+                    });
+            }
+        }
+
+        function toggleMusic() {
+            if (!birthdaySong) return;
+            initAudioContext();
+            
+            if (birthdaySong.paused) {
+                birthdaySong.play();
+                updateMusicButtonState(true);
+            } else {
+                birthdaySong.pause();
+                updateMusicButtonState(false);
+            }
+        }
+
+        function updateMusicButtonState(isPlaying) {
+            const btn = document.getElementById('desktopMusicBtn');
+            const heart = document.getElementById('desktopHeartIcon');
+            if (!btn) return;
+            if (isPlaying) {
+                btn.style.background = 'linear-gradient(135deg, #ec4899 0%, #db2777 100%)';
+                btn.classList.add('spin-anim');
+                btn.classList.remove('pulse-anim');
+                if (heart) heart.style.fill = '#ffffff';
+            } else {
+                btn.style.background = 'rgba(255, 255, 255, 0.9)';
+                btn.classList.remove('spin-anim');
+                btn.classList.add('pulse-anim');
+                if (heart) heart.style.fill = 'var(--primary)';
+            }
+        }
+
+        // --- GAME LOGIC ---
+        let attempts = 0;
+        let catEnergy = 100;
+        let gameStarted = false;
+        let catInterval = null;
+        
+        const catWrapper = document.getElementById('catWrapper');
+        const catchStage = document.getElementById('catchStage');
+        const caughtStage = document.getElementById('caughtStage');
+        const countdownStage = document.getElementById('countdownStage');
+        const birthdayStage = document.getElementById('birthdayStage');
+        
+        const attemptCount = document.getElementById('attemptCount');
+        const energyFill = document.getElementById('energyFill');
+        const catBubble = document.getElementById('catBubble');
+        const countdownNumber = document.getElementById('countdownNumber');
+
+        resetCatPosition();
+
+        function resetCatPosition() {
+            catWrapper.style.left = 'calc(50% - 70px)';
+            catWrapper.style.top = 'calc(50% - 70px)';
+        }
+
+        // Game starts automatically when they first interact (hover or touch the cat box)
+        catWrapper.addEventListener('pointerenter', handleInteraction);
+        catWrapper.addEventListener('pointerdown', catchCat);
+
+        function handleInteraction(e) {
+            startCatAudio(); // Auto-start cat background music on first hover/touch
+            if (!gameStarted) {
+                gameStarted = true;
+                startAutomaticCatRunning();
+            }
+        }
+
+        function startAutomaticCatRunning() {
+            // Move the first time immediately
+            moveCat();
+            
+            // Set up interval to move the cat automatically for 10 laps
+            catInterval = setInterval(() => {
+                if (attempts < 10) {
+                    moveCat();
+                } else {
+                    clearInterval(catInterval);
+                }
+            }, 800); // Drifts automatically every 800ms
+        }
+
+        function moveCat() {
+            playSynthEffect('whoosh');
+
+            const stageWidth = catchStage.clientWidth;
+            const stageHeight = catchStage.clientHeight;
+            const catSize = 140;
+            const padding = 25;
+
+            const newX = padding + Math.random() * (stageWidth - catSize - (padding * 2));
+            const newY = padding + Math.random() * (stageHeight - catSize - (padding * 2));
+
+            catWrapper.style.left = `${newX}px`;
+            catWrapper.style.top = `${newY}px`;
+
+            attempts++;
+            attemptCount.textContent = attempts;
+
+            catEnergy = Math.max(0, 100 - (attempts * 10)); // Reaches 0 exactly on the 10th attempt!
+            energyFill.style.width = `${catEnergy}%`;
+
+            if (catEnergy === 0) {
+                if (catInterval) clearInterval(catInterval);
+                catWrapper.querySelector('#runningCat').style.animationPlayState = 'paused';
+                catBubble.textContent = "Okay, I'm tired! Tap me! 😴";
+                catBubble.style.background = "#fff1f2";
+                catBubble.style.color = "var(--primary)";
+                catBubble.style.borderColor = "var(--primary)";
+                energyFill.style.background = "linear-gradient(90deg, #f43f5e, #fda4af)";
+            } else if (catEnergy < 40) {
+                catBubble.textContent = "Phew... getting warm! 🥵";
+                catBubble.style.background = "#fff1f2";
+            } else if (catEnergy < 70) {
+                catBubble.textContent = "Catch me if you can! 💨";
+            }
+        }
+
+        function catchCat(e) {
+            e.stopPropagation();
+            e.preventDefault();
+
+            // Nusrat CANNOT catch the cat until it has finished its 10 automatic laps!
+            if (attempts < 10) {
+                handleInteraction(); // Start automatic running if not already triggered
+                return;
+            }
+
+            stopCatAudio(); // Stop cat audio on catch
+            playSynthEffect('pop');
+
+            attempts++;
+            attemptCount.textContent = attempts;
+            energyFill.style.width = '0%';
+
+            catchStage.classList.remove('active');
+            caughtStage.classList.add('active');
+
+            setTimeout(() => {
+                startCountdown();
+            }, 2500);
+        }
+
+        function startCountdown() {
+            caughtStage.classList.remove('active');
+            countdownStage.classList.add('active');
+
+            let count = 3;
+             countdownNumber.textContent = count;
+            playSynthEffect('pop');
+
+            const interval = setInterval(() => {
+                count--;
+                if (count > 0) {
+                    countdownNumber.textContent = count;
+                    playSynthEffect('pop');
+                } else {
+                    clearInterval(interval);
+                    showBirthdayMessage();
+                }
+            }, 1000);
+        }
+
+        function showBirthdayMessage() {
+            countdownStage.classList.remove('active');
+            
+            // Allow scrolling on viewport for birthday stage
+            document.documentElement.style.overflow = 'auto';
+            document.body.style.overflow = 'auto';
+            
+            birthdayStage.classList.add('active');
+            
+            // Start soothing birthday background song automatically!
+            startBirthdaySong();
+            playSynthEffect('chime');
+            
+            startConfetti();
+        }
+
+        // --- OPTIMIZED HIGH PERFORMANCE CONFETTI CANVAS ---
+        const canvas = document.getElementById('confettiCanvas');
+        const ctx = canvas.getContext('2d');
+        let animationFrameId;
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        class ConfettiParticle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * -canvas.height - 20;
+                this.size = Math.random() * 8 + 6;
+                this.color = [
+                    '#ec4899', // primary pink
+                    '#fbcfe8', // soft blush pink
+                    '#f43f5e', // rose red
+                    '#ffe4e6', // cream white
+                    '#db2777', // rich rose gold
+                    '#fda4af', // pastel light rose
+                    '#ffffff'  // clean white sparkles
+                ][Math.floor(Math.random() * 7)];
+                this.speedX = Math.random() * 3 - 1.5;
+                this.speedY = Math.random() * 2 + 1.8;
+                this.rotation = Math.random() * 360;
+                this.rotationSpeed = Math.random() * 4 - 2;
+                this.shape = Math.random() > 0.75 ? 'flower' : (Math.random() > 0.5 ? 'heart' : (Math.random() > 0.25 ? 'circle' : 'rect'));
+            }
+            
+            update() {
+                this.x += this.speedX + Math.sin(this.y / 30) * 0.4;
+                this.y += this.speedY;
+                this.rotation += this.rotationSpeed;
+                
+                if (this.y > canvas.height) {
+                    this.y = -20;
+                    this.x = Math.random() * canvas.width;
+                }
+            }
+            
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate((this.rotation * Math.PI) / 180);
+                ctx.fillStyle = this.color;
+                
+                if (this.shape === 'circle') {
+                    ctx.beginPath();
+                    ctx.arc(0, 0, this.size / 2, 0, Math.PI * 2);
+                    ctx.fill();
+                } else if (this.shape === 'rect') {
+                    ctx.fillRect(-this.size / 2, -this.size / 4, this.size, this.size / 2);
+                } else if (this.shape === 'heart') {
+                    ctx.beginPath();
+                    ctx.moveTo(0, -this.size / 4);
+                    ctx.bezierCurveTo(this.size / 2, -this.size * 0.7, this.size * 1.2, 0, 0, this.size * 0.8);
+                    ctx.bezierCurveTo(-this.size * 1.2, 0, -this.size / 2, -this.size * 0.7, 0, -this.size / 4);
+                    ctx.fill();
+                } else if (this.shape === 'flower') {
+                    // Draw a majestic 5-petal cherry blossom/rose shape
+                    ctx.beginPath();
+                    const petals = 5;
+                    const r = this.size / 2;
+                    for (let i = 0; i < petals; i++) {
+                        const angle = (i * 2 * Math.PI) / petals;
+                        const petalX = Math.cos(angle) * (r * 0.65);
+                        const petalY = Math.sin(angle) * (r * 0.65);
+                        ctx.arc(petalX, petalY, r * 0.45, 0, Math.PI * 2);
+                    }
+                    ctx.fill();
+                    
+                    // Draw soft gold center circle
+                    ctx.beginPath();
+                    ctx.fillStyle = '#fef08a'; // beautiful yellow-gold center
+                    ctx.arc(0, 0, r * 0.25, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.restore();
+            }
+        }
+
+        function startConfetti() {
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+            particles = [];
+            
+            const particleCount = window.innerWidth < 600 ? 60 : 110;
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new ConfettiParticle());
+            }
+            
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(p => {
+                    p.update();
+                    p.draw();
+                });
+                animationFrameId = requestAnimationFrame(animate);
+            }
+            animate();
+        }
+
+        function throwMoreConfetti() {
+            playSynthEffect('chime');
+            const bonusCount = window.innerWidth < 600 ? 25 : 50;
+            for (let i = 0; i < bonusCount; i++) {
+                const p = new ConfettiParticle();
+                p.shape = 'flower';
+                p.color = [
+                    '#f472b6', // cherry blossom pink
+                    '#fb7185', // soft rose pink
+                    '#fda4af', // light blush rose
+                    '#ec4899', // rich pink
+                    '#f43f5e'  // beautiful rose red
+                ][Math.floor(Math.random() * 5)];
+                p.y = -Math.random() * 150 - 20; 
+                p.x = Math.random() * canvas.width;
+                p.speedY = Math.random() * 1.5 + 1.2; // slightly slower drifting speed for elegance
+                p.speedX = Math.random() * 2 - 1.0;
+                particles.push(p);
+            }
+             if (particles.length > 220) {
+                 particles.splice(0, particles.length - 220);
+             }
+         }
+
+         // --- FEED THE CAT GAME LOGIC ---
+         let feedCount = 0;
+         const feedScore = document.getElementById('feedScore');
+         const gameCat = document.getElementById('gameCat');
+         const flyingFishContainer = document.getElementById('flyingFishContainer');
+         const dancingCatModal = document.getElementById('dancingCatModal');
+         const modalDimmer = document.getElementById('modalDimmer');
+
+         function feedCatFish() {
+             if (feedCount >= 5) {
+                 openDancingCatCelebration();
+                 return;
+             }
+
+             feedCount++;
+             feedScore.textContent = `${feedCount} / 5 🍣`;
+
+             // Play a cute synthesizer eating sound effect
+             playSynthEffect('bite');
+
+             // Jumps wiggling cat
+             gameCat.style.transform = 'scale(1.3) translateY(-15px)';
+             setTimeout(() => {
+                 gameCat.style.transform = 'scale(1)';
+             }, 200);
+
+             // Spawn a flying fish emoji
+             const fish = document.createElement('div');
+             fish.textContent = '🐟';
+             fish.style.position = 'absolute';
+             fish.style.left = `${50 + (Math.random() * 20 - 10)}%`;
+             fish.style.bottom = '10px';
+             fish.style.fontSize = '1.8rem';
+             fish.style.transition = 'all 0.5s cubic-bezier(0.25, 1, 0.5, 1)';
+             fish.style.transform = 'translate(-50%, 0) scale(0.5)';
+             fish.style.opacity = '1';
+             flyingFishContainer.appendChild(fish);
+
+             // Animate fish to cat mouth
+             setTimeout(() => {
+                 fish.style.bottom = '65px';
+                 fish.style.transform = 'translate(-50%, 0) scale(1.2) rotate(45deg)';
+                 fish.style.opacity = '0';
+             }, 20);
+
+             // Clear element
+             setTimeout(() => {
+                 fish.remove();
+             }, 550);
+
+             // Trigger celebration popup!
+             if (feedCount === 5) {
+                 setTimeout(() => {
+                     openDancingCatCelebration();
+                 }, 600);
+             }
+         }
+
+         function openDancingCatCelebration() {
+             playSynthEffect('chime');
+             
+             dancingCatModal.style.opacity = '1';
+             dancingCatModal.style.visibility = 'visible';
+             dancingCatModal.style.transform = 'translate(-50%, -50%) scale(1)';
+             
+             modalDimmer.style.opacity = '1';
+             modalDimmer.style.visibility = 'visible';
+
+             // Shower flowers!
+             throwMoreConfetti();
+         }
+
+         function closeDancingCatModal() {
+             dancingCatModal.style.opacity = '0';
+             dancingCatModal.style.visibility = 'hidden';
+             dancingCatModal.style.transform = 'translate(-50%, -50%) scale(0.9)';
+             
+             modalDimmer.style.opacity = '0';
+             modalDimmer.style.visibility = 'hidden';
+
+             feedCount = 0;
+             feedScore.textContent = `0 / 5 🍣`;
+         }
+    </script>
+</body>
+
+</html>
